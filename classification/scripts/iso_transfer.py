@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 import os
-# 2026-07-21: transfer-of-verdict machinery
-# 00:10 ruling. Items delivered:
+# 2026-07-21: transfer-of-verdict checks:
 #  (1) transfer-lemma machine spot-check on load-bearing pairs (random
 #      symbolic member of family B, transported by sigma: membership in A's
 #      support + exact det J transport + det0 equality);
 #  (2) per-pair witness checked against GROUND TRUTH job files (the .sing the
-#      certificates consumed: scratch a/bNNNN.sing for the decomposed stream,
-#      programs jobs/fNNNN.sing for the monolith stream) — NOT enumerate.py
-#      output;
+#      certificates consumed: hardfamily/aNNNN.sing, bNNNN.sing for the
+#      decomposed route, jobs/fNNNN.sing for the monolithic one), NOT
+#      enumerate.py output;
 #  (3) negative controls: a wrong sigma on a true pair must FAIL; a non-pair
 #      must admit NO sigma.
 # Run: /usr/bin/python3 < iso_transfer.py

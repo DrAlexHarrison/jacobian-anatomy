@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 import os
-"""P2-EQUIVARIANT enumeration (T2 of PROGRAM.md).
+"""Enumeration of the equivariant families.
 
-Canonical form (T1): v = w; component i is supported on
+Canonical form: v = w; component i is supported on
 S_i(w) = {alpha in Delta_D : <w, alpha - e_i> = 0}, Delta_D = {alpha >= 0, |alpha| <= D}.
 
 Complete list of maximal families: U = {primitive(d x d') : d, d' in R independent},
 R = {alpha - e_i} \\ {0}.  Every equivariant Keller map of degree <= D lives (up to
-source/target coordinate permutation) inside family(u) for some u in U   [T2].
+source/target coordinate permutation) inside family(u) for some u in U.
 
 Outputs families.json: deduped families with sign-class verdict routing, plus
 machine-checked completeness certificates:
@@ -50,7 +50,7 @@ for al in Delta:
             R.add(d)
 Rdirs = sorted({prim(d) for d in R})          # primitive up-to-sign directions of R
 
-# ---- the complete direction list U (case (c) of T2) ----------------------
+# ---- the complete direction list U ---------------------------------------
 U = set()
 for d, dp in itertools.combinations(Rdirs, 2):
     u = prim(cross(d, dp))

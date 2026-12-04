@@ -1,7 +1,7 @@
 # The hand theorems
 
 The 88 Gröbner-hard systems of the sweep fall into strata by weight
-structure. Three theorems and a transfer lemma cover the six classes that
+structure. Four theorems and a transfer lemma cover the six classes that
 no machine route decided. Notation: for a weight vector w the family
 consists of all maps F = (F₁,F₂,F₃) with F ∘ λ_t = λ_t ∘ F for
 λ_t = (t^{w₁}x, t^{w₂}y, t^{w₃}z), components supported on the enumerated
@@ -28,7 +28,7 @@ Equivariance forces F = (f(x,u), y·A(x,u), z·B(x,u)). Define
 
 **Lemma 1.1.** Jac_{(x,u)}(Φ) = A^{c−1} B^{b−1} · det JF.
 (From du' = c(yA)^{c−1}(zB)^b d(yA) + b(yA)^c(zB)^{b−1} d(zB), pulling
-back dx∧du; checked symbolically for (c,b) ∈ {(1,1),(2,1),(1,2),(3,2)}.)
+back dx∧du; scripts/q15_quotient_identities.py.)
 
 **Lemma 1.2.** At a point with A = B = 0, every row of JF lies in the
 span of (1,0,0) and (0,u_y,u_z), so det JF = 0. A Keller member therefore
@@ -38,7 +38,7 @@ has no common zero of A and B.
 
 *Proof.* A collision F(P) = F(Q) descends to Φ(πP) = Φ(πQ), π = (x, yz).
 By Lemma 1.1 at (c,b) = (1,1), Jac(Φ) = det JF = k, so Φ is a planar
-Keller map of degree ≤ 6, injective by Moh; hence πP = πQ = (x₀,u₀). If
+Keller map of degree ≤ 11, injective by Moh; hence πP = πQ = (x₀,u₀). If
 u₀ ≠ 0, P ≠ Q on one fiber forces A(x₀,u₀) = B(x₀,u₀) = 0, contradicting
 Lemma 1.2. If u₀ = 0: restricting Jac(Φ) ≡ k to u = 0 gives
 f_x(x,0)A(x,0)B(x,0) = k, a product of univariate polynomials equal to a
@@ -83,7 +83,7 @@ f₁⁴ = κP^cS^b with 4·deg f₁ ≤ 6 forces deg f₁ ≤ 1; constant f₁ d
 ci + bj = 4, and (I) (W constant) kills the top coefficient in each
 admissible (i,j). If f₂ = 0, f₁ ≡ 0, PS ≢ 0: (I) gives W = 0 and (II)
 gives V = PS = 0. If f₂ = 0, S ≡ 0, P ≢ 0: polynomiality of f₁ forces
-P = p(x−ξ)², and (I) demands 3(1+c)/(2c) = 1, impossible.
+P = p(x−ξ)^m, m ∈ {1,2}, and (I) demands (m+1)(1+c) = cm, impossible.
 
 So A = a₀, B = b₀, f_x ≡ φ: F = (c₀ + φx + h(u), a₀y, b₀z) with
 φa₀b₀ ≠ 0, visibly injective. ∎
@@ -111,7 +111,7 @@ A = α + u₀ℓ(r), B = β₁ + β₂r + u₀B̂(r), C = γ₁ + γ₂r + u₀�
 deg ℓ ≤ a, deg B̂, Ĉ ≤ a+1 and detM₀ = β₁γ₂ − β₂γ₁ ≠ 0. The quotient
 principle gives
     Jac_{(r,u₀)}(Φ)·B² = det JF·A^{e−1}·B^a,  Φ = (C/B, u₀A^eB^a)
-(scripts/q4_affine_ladder_check.py), whose u₀-layers form a polynomial
+(scripts/q15_quotient_identities.py), whose u₀-layers form a polynomial
 ladder with top layer ℓ·W(B̂,Ĉ)·B̂ = 0.
 
 *Gauge.* Post-composing (F₂,F₃) with a constant unimodular matrix stays
@@ -281,5 +281,6 @@ Theorem 3.1.
 | q12_gauge.py | §3 gauge action, shear and swap instances |
 | q13_transfer_735.py | §4 transfer witness, negative controls |
 | q14_handsteps.py | §3 intermediate identities |
+| q15_quotient_identities.py | Lemma 1.1 and the §2 identity against det JF |
 | class_fold.py | the 741 → 371 class fold from the job-file supports |
 | iso_audit.py, iso_transfer.py | permutation witnesses and transfer checks for the hard systems |

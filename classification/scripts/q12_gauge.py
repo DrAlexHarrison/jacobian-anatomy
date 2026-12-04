@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 2026-07-22: GAUGE LEMMA machine checks for the {734,735} hand kill.
+# 2026-07-22: GAUGE LEMMA machine checks for the class {734,735}.
 # The family (raw f0734 supports, 24 coefficients q0..q23):
 #   F1 = x*A(u,v), F2 = y*B1 + z*B2, F3 = y*C1 + z*C2  (blocks deg <= 2 in u,v)
 # Actions:

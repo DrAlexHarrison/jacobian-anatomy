@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-# 2026-07-22: machine verification of the intermediate HAND steps
-# quoted in the notebook entries.
+# 2026-07-22: checks of the intermediate identities of PROOFS.md §3.
 import sympy as sp
 
 r, u0 = sp.symbols('r u0')

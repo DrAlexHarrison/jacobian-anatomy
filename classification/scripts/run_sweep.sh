@@ -1,5 +1,5 @@
 #!/bin/bash
-# P2-EQUIVARIANT production sweep: 3x Groebner unit-certificate per system.
+# Production sweep: 3x Groebner unit-certificate per system.
 cd "$(dirname "$0")/.."
 JOBS=${1:-jobs}; RES=${2:-results}; TMO=${3:-1750}
 mkdir -p "$RES"

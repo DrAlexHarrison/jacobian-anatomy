@@ -1,6 +1,6 @@
 # Reproducing the classification
 
-Requirements: Singular 4.x, Python 3 with sympy. Optional: msolve.
+Requirements: Singular 4.x, Python 3 with sympy.
 
 No Singular installed? `python3 check.py` re-proves a sample of the
 certificates in sympy's own Groebner engine and recomputes the class
@@ -10,7 +10,7 @@ fold, with no dependency beyond sympy.
     Singular -q < jobs/f0001.sing
 Compare with results/f0001.out; a job prints its verdict line when all
 three collision certificates are Gröbner units. The 88 Gröbner-hard
-systems (LEDGER.md; 4 of them later completed monolithically at a 7200 s
+systems (4 of them later completed monolithically at a 7200 s
 budget) otherwise time out monolithically; their decomposed
 certificates are in hardfamily/ (aNNNN: minAssGTZ route, bNNNN:
 factorized-Buchberger route), runnable the same way.
@@ -21,6 +21,7 @@ per-class totals.
     python3 scripts/enumerate.py
     python3 scripts/class_fold.py
     python3 scripts/iso_audit.py
+    python3 scripts/ledger.py
 
 ## The computations cited in PROOFS.md
     cd scripts
@@ -34,6 +35,7 @@ per-class totals.
     python3 q1_identity_check.py
     python3 q1_forcing_check.py
     python3 q4_affine_ladder_check.py
+    python3 q15_quotient_identities.py
 
 ## Negative control
 Outputs in hardfamily/: adeg7z*.out and ctrl*.log; the explicit-zero

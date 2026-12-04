@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# 2026-07-21: ladder-extraction checks backing Thm 26.1
+# 2026-07-21: ladder-extraction checks for PROOFS.md Theorem 2.1
 # (M1g/M3g on the Chat==0 stratum; S1-1/S1-2 on the Bhat==0 stratum), fully
 # generic, (a,e) in {(3,1),(3,2),(4,1)}. Run: /usr/bin/python3 < this. Expect
-# 12x PASS + ALL PASS. Verbatim the script run in-session (Entry 26).
+# 12x PASS + ALL PASS.
 import sympy as sp
 r, u0 = sp.symbols('r u0')
 ok_all = True

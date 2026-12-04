@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 # 2026-07-20: the ladder FORCES P = S = 0
-# (Q1-YES, d in {3,4}), via per-coefficient Rabinowitsch unit certificates in
-# Singular. Normalized shape (justified by the one-line u^0 argument in
-# notebook Entry 10 step (2)): A = a0(1+P u), B = b0(1+S u),
+# (d in {3,4}), via per-coefficient Rabinowitsch unit certificates in
+# Singular. Normalized shape (from the u^0 layer, PROOFS.md Theorem 1.4):
+# A = a0(1+P u), B = b0(1+S u),
 # f = c0 + phi x + f1(x) u (+ f2 u^2, d=3 only), phi*a0*b0 != 0.
 # Run: /usr/bin/python3 < q1_forcing_check.py
-# Expected: ALL UNIT x4, then "Q1 d in {3,4} MACHINE-FORCED".
-# Verbatim the script run in-session; results logged in notebook Entry 10.
+# Expected: ALL UNIT x4, then "P = S = 0 forced for d in {3,4}".
 import sympy as sp, subprocess
 
 x, u = sp.symbols('x u')
@@ -43,9 +42,9 @@ def run(cb):
     outs = p.stdout.strip().splitlines()
     nonunit = [l for l in outs if l.startswith('NONUNIT')]
     print(f'(c,b)=({c_},{b_}) d={d}: {len(outs)} checks, '
-          + ('ALL UNIT => P=S=0 forced (Q1-YES for this shape)' if not nonunit
+          + ('ALL UNIT => P=S=0 forced' if not nonunit
          else 'NONUNIT!!! ' + ' '.join(nonunit)))
     return not nonunit
 
 ok = all(run(cb) for cb in [(2,1),(1,2),(3,1),(1,3)])
-print('Q1 d in {3,4} MACHINE-FORCED' if ok else 'JACKPOT-WATCH: forcing FAILED somewhere')
+print('P = S = 0 forced for d in {3,4}' if ok else 'forcing FAILED somewhere')

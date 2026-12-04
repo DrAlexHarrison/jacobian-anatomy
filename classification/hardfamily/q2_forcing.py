@@ -3,7 +3,7 @@
 # For (a,e) in {(3,1),(3,2),(4,1)}: ladder = u0-coefficients of (GL2-ZW)
 # with fully generic coefficients; per-coefficient Rabinowitsch unit
 # certificates on every lhat coefficient. ALL UNIT => A const forced =>
-# class EMPTY via the slice-Moh endgame (notebook Entry 24).
+# class EMPTY via the slice-Moh endgame (PROOFS.md Theorem 2.1).
 import sympy as sp, subprocess
 
 r, u0 = sp.symbols('r u0')

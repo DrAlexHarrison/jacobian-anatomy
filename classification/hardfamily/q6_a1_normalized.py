@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # 2026-07-22: {734,735} normalized-ladder forcing certificates.
-# NORMALIZATION LEMMA (hand, Entry 30): source-GL(2) on (y,z) (Mobius on r,
+# NORMALIZATION LEMMA (PROOFS.md §3, Gauge): source-GL(2) on (y,z) (Mobius on r,
 # u0-twist) + target-GL(2) on (F2,F3) + scalings preserve the family, Keller,
 # det0 != 0, and injectivity, and bring (B0, C0) -> (1, r), detM0 -> 1
 # (possible since det0 = alpha*detM0 != 0 makes B0, C0 independent).
@@ -44,7 +44,7 @@ try:
     outs = [l for l in p.stdout.strip().splitlines() if l.strip()]
     print('\n'.join(outs), flush=True)
     nonunit = [l for l in outs if l.startswith('NONUNIT')]
-    print('Q2-a1: ' + ('ALL UNIT => A const forced => {734,735} EMPTY via Reduction 12.1'
+    print('Q2-a1: ' + ('ALL UNIT => A const forced => {734,735} EMPTY (PROOFS.md §3)'
           if (outs and not nonunit) else 'NOT ALL UNIT / INCOMPLETE'), flush=True)
 except subprocess.TimeoutExpired:
     print('TIMEOUT 3500s (UNDECIDED)', flush=True)

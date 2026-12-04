@@ -4,7 +4,7 @@
 #   branch S1: Bhat == 0 (coefficients added), or
 #   branch S2: W(Bhat,Chat) == 0 (its r-coefficients added).
 # Both branch certs UNIT for every lhat coefficient a_j  =>  A const forced
-# (Q2-YES) for the class  =>  EMPTY via slice-Moh (Entry 24 Branch I).
+# for the class  =>  EMPTY via slice-Moh (PROOFS.md Theorem 2.1).
 import sympy as sp, subprocess
 
 r, u0 = sp.symbols('r u0')

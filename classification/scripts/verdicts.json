@@ -13087,5 +13087,5 @@
    "verdict": "TIMEOUT"
   }
  ],
- "note": "Verdicts from the monolithic sweep plus its long-budget reruns. The remaining TIMEOUT entries were decided by the decomposed certificates in ../hardfamily/ and the theorems in ../../PROOFS.md; LEDGER.md carries the per-class totals."
+ "note": "Verdicts from the monolithic sweep plus its long-budget reruns. The remaining TIMEOUT entries were decided by the decomposed certificates in ../hardfamily/ and the theorems in ../PROOFS.md; LEDGER.md carries the per-class totals."
 }

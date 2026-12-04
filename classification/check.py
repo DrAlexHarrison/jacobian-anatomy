@@ -15,20 +15,19 @@ Usage:
   python3 check.py 26 210     # check specific systems instead
   python3 check.py --n 30     # larger sample
 
-Systems marked Groebner-hard in LEDGER.md will not terminate here any
-more than they did in Singular; the sample avoids them. Total runtime
-for the default sample is under a minute on ordinary hardware.
+Systems without a monolithic verdict in scripts/verdicts.json will not
+terminate here any more than they did in Singular; the sample avoids
+them. Total runtime for the default sample is under a minute on ordinary
+hardware.
 """
-import sys, os, re, glob, time, itertools
+import sys, os, re, glob, json, time, itertools
 import sympy as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 JOBS = os.path.join(HERE, 'jobs')
 
-HARD = set()
-m = re.findall(r'f(\d{4})', open(os.path.join(HERE, 'LEDGER.md')).read())
-# the ledger lists the hard systems by name; anything it names is excluded
-HARD = {int(x) for x in m}
+HARD = {s['fid'] for s in json.load(open(os.path.join(HERE, 'scripts', 'verdicts.json')))['mixed']
+        if s['verdict'] != 'EMPTY'}
 
 DEFAULT = [0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187]
 

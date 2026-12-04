@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import os
 # 2026-07-20: isomorphism audit of the 88-system hard
-# family under the T1/T2 equivalence group (tied source+target coordinate
+# family under the equivalence group (tied source+target coordinate
 # permutation; sign flip acts trivially on S-triples). Prints every
 # isomorphic group WITH the witnessing permutation, verified by exact
 # S-triple equality. Run: python3 iso_audit.py

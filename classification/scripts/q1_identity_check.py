@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-# 2026-07-20: (ZW) determinant identity +
+# 2026-07-20: zero-weight determinant identity (PROOFS.md §1) +
 # u-ladder extraction, fully generic capped coefficients, (c,b) in
 # {(2,1),(1,2),(3,1),(1,3)}. Run: /usr/bin/python3 < q1_identity_check.py
 # Expected: identity PASS + ladder PASS for all four, then ALL PASS.
-# Verbatim the script run in-session; results logged in notebook Entry 10.
 import sympy as sp
 
 x, y, z, u = sp.symbols('x y z u')

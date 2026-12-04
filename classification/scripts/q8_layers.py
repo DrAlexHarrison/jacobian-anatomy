@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# 2026-07-22: normalized {734,735} ladder — layer extraction + the
+# 2026-07-22: normalized {734,735} ladder: layer extraction + the
 # structural convolution table, machine-verified.
-# Normalized family (Entry 30 lemma): A = al + u0*Ah + u0^2*Ac,
+# Normalized family (PROOFS.md §3, Gauge): A = al + u0*Ah + u0^2*Ac,
 # B = 1 + u0*Bh + u0^2*Bc, C = r + u0*Ch + u0^2*Cc; k = al.
 # Keller <=> N_m = 0 for m = 1..8 where N_m = u0^m-layer of
 #   D*G - u0*E*(AB)_r - al*B,  D = B*C_r - C*B_r, E = B*C_u0 - C*B_u0,

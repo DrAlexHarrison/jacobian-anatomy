@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 2026-07-22: CAL-A for the {734,735} hand kill.
+# 2026-07-22: chart and ladder identity for the class {734,735} (PROOFS.md §3).
 # Verify, on the RAW f0734 family (exact monomial supports from jobs/f0734.sing,
 # generic q0..q23, no normalization):
 #   (1) det JF is weight-0: det JF = Delta(u,v) with u=xy, v=xz, exactly.

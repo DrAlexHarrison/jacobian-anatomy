@@ -1,0 +1,597 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Bh}{\widehat{B}}
+\newcommand{\Ch}{\widehat{C}}
+
+\title[Graded Keller maps of degree at most six]{Graded Keller maps of $\C^3$ of degree at most six\\ are automorphisms}
+\author{Alex Harrison}
+\email{harrison.alexander.p@gmail.com}
+\date{December 3, 2026}
+\thanks{The theorem, the computations and the arguments of Section~5 were released on
+July 23, 2026 as version 1.2 of the repository \cite{Rep}; this note is a write-up of that
+release. AI disclosure: the computations and proofs were produced with Claude (Anthropic)
+under the author's direction.}
+
+\begin{document}
+\begin{abstract}
+A polynomial map $F\colon\C^3\to\C^3$ with constant nonzero Jacobian determinant and
+components of total degree at most six, which is homogeneous for some nontrivial integer
+grading of the coordinates, is a polynomial automorphism. The counterexample to the Jacobian
+Conjecture announced by Alp\"oge is homogeneous for the grading $(1,-1,-2)$ and has degree
+seven, so a graded counterexample in dimension three has degree at least seven, whatever the
+grading, and degree seven occurs. The proof reduces the statement to $494$ classes of weight
+vectors. Those not of mixed sign are elementary; of the $371$ classes of mixed sign, $365$ are
+settled by Gr\"obner basis certificates and six by arguments specific to their weights, one of
+which uses small Gr\"obner basis computations. All computations used in the proof are public
+and can be rerun.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A \emph{Keller map} is a polynomial map $F\colon\C^n\to\C^n$ with $\det JF\in\C^\times$.
+The Jacobian Conjecture, that every Keller map is a polynomial automorphism, fails for
+$n\ge 3$: the map
+\[
+F_0=\bigl((1+xy)^3z+y^2(1+xy)(4+3xy),\; y+3x(1+xy)^2z+3xy^2(4+3xy),\; 2x-3x^2y-x^3z\bigr)
+\]
+announced by Alp\"oge \cite{Alp} has $\det JF_0=-2$ and is generically three-to-one. It has
+degree $7$, and its components are homogeneous for the grading
+$\operatorname{wt}(x,y,z)=(1,-1,-2)$ \cite{S,KS}.
+
+\begin{theorem}\label{main}
+Let $F\colon\C^3\to\C^3$ be a Keller map whose components have total degree at most $6$.
+If $F$ is graded for some nonzero weight vector $w\in\Z^3$ $($Definition~\ref{graded}$)$,
+then $F$ is injective, hence a polynomial automorphism.
+\end{theorem}
+
+The last step is classical: an injective Keller map is an automorphism
+\cite[Ch.~I, Thm.~2.1]{BCW}; see also \cite{Rud}.
+
+\begin{corollary}\label{mincor}
+A graded counterexample to the Jacobian Conjecture in dimension three has degree at least
+$7$, whatever the grading. The bound is attained by $F_0$.
+\end{corollary}
+
+\subsection*{Context}
+Shaska \cite{S} showed that a graded Keller map whose weights all have one sign is an
+automorphism, in every dimension; that every graded Keller map in dimension two is an
+automorphism; and that when the nonzero weights have one sign the problem reduces to the
+Jacobian Conjecture in the number of zero weights, so that there is no graded counterexample
+with exactly one zero weight \cite[Thm.~3.1, 3.4, 10.2]{S}. He proposed classifying graded
+Keller maps by the signature of the weight vector. For weights of mixed sign his method
+applies to $w=(1,-r,-s)$ with $r,s\ge0$ \cite[\S 9 and Prop.~10.3]{S}, and he records as open
+the weights with one positive weight $a\ge2$ and the weights with a zero entry whose nonzero
+part is not of this form \cite[\S 10.3, \S 10.4]{S}. Kistner and Shaska \cite{KS} showed
+that every weight $(1,-r,-s)$ with $r,s\ge1$ carries graded counterexamples. On what they call
+the minimal degree problem they show, assuming their Hypothesis~8.4, that $F_0$ is, up to the
+gauge action, the only non-injective graded Keller map of weight $(1,-1,-2)$ in its degree box
+$(\deg A,\deg B,\deg\Lambda)\le(4,3,1)$, and note that this does not exclude degree vectors
+incomparable with $(4,3,1)$ \cite[Thm.~8.5 and \S 13]{KS}.
+Wang and Yan \cite{WY} proved that every Keller map of $\C^3$ of degree at most four is an
+automorphism, and ask about degrees five and six.
+
+For graded maps, with no restriction on the weight, Theorem~\ref{main} answers the question
+of \cite{WY} on invertibility in degrees five and six, and settles the minimal degree problem
+when degree means ordinary total degree. In the degree-vector form of \cite{KS} it excludes
+the triples whose map has ordinary degree at most six. Of the $371$ classes of mixed sign that
+occur in degree at most six, $59$ lie in the sector $(1,-r,-s)$ with $r,s\ge1$, $306$ have
+their weight of isolated sign different from $\pm1$ $($for instance $(2,-1,-1))$, and $6$ have
+a zero weight; five of these six are of the form $(1,-r,0)$ after a permutation and a change
+of sign, and one, $(0,2,-3)$, is not. In the notation of \cite{KS}, for
+$w=(1,-1,-2)$ a graded map $(A/x^2,\,B/x,\,x\Lambda)$ has degree at most six only if
+$\deg A\le 4$, $\deg B\le 3$, $\deg\Lambda\le 2$, so Theorem~\ref{main} excludes in
+particular the triples of ordinary degree at most six with $\deg\Lambda=2$, which are
+incomparable with $(4,3,1)$ unless $(\deg A,\deg B)=(4,3)$. For $w=(1,-1,-1)$ degree at most six means
+$\deg A,\deg B\le 3$ and $\deg\Lambda\le 2$, and the bound
+$\deg A+\deg B+\deg\Lambda\ge 14$ quoted in \cite{KS} from a companion preprint is stronger
+than ours and implies the case $w=(1,-1,-1)$ of Theorem~\ref{main}.
+
+\subsection*{Method}
+After a normalization the graded maps of degree at most six lie in finitely many linear
+spaces of maps with prescribed monomial supports (Section~2). When the weights are not of
+mixed sign, injectivity is elementary (Section~3). For a space of mixed sign, the statement
+that every Keller member is injective is equivalent to the emptiness of three explicit affine
+varieties, and for most spaces Gr\"obner basis computations show that their ideals are the
+unit ideal (Section~4). Six classes resisted that computation and are treated in Section~5: five
+by hand, and one, the weight $(1,-1,-1)$, by an elementary reduction to a few small Gr\"obner
+basis computations. Section~6 states the scope and the status of the note.
+
+\section{Graded maps and the reduction to finitely many spaces}
+
+For $w\in\Z^3$ let $\Gm$ act on $\C^3$ by $t\cdot_w p=(t^{w_1}p_1,t^{w_2}p_2,t^{w_3}p_3)$.
+We write $(x,y,z)=(x_1,x_2,x_3)$ for the coordinates and $x^\alpha$ for monomials.
+
+\begin{definition}\label{graded}
+A polynomial map $F\colon\C^3\to\C^3$ is \emph{graded for $(w,w')$} if
+$F(t\cdot_w p)=t\cdot_{w'}F(p)$ for all $t\in\C^\times$, $p\in\C^3$; equivalently, every
+monomial $x^\alpha$ occurring in $F_i$ satisfies $\langle w,\alpha\rangle=w'_i$. It is
+\emph{graded for $w$} if this holds for some $w'$. The definition in $n$ variables is the
+same.
+\end{definition}
+
+\begin{lemma}\label{perm}
+If $F$ is graded for $(w,w')$ and $\det JF(0)\ne 0$, then $w'$ is a permutation of $w$.
+\end{lemma}
+\begin{proof}
+The monomial $x_j$ occurs in $F_i$ only if $w_j=w'_i$, so the $(i,j)$ entry of $L=JF(0)$
+vanishes unless $w'_i=w_j$. Since $\det L\ne0$, some permutation $\sigma$ has
+$\prod_iL_{i\sigma(i)}\ne0$, and then $w'_i=w_{\sigma(i)}$ for all $i$.
+\end{proof}
+
+Permuting the target coordinates changes neither the degree, nor injectivity, nor the Keller
+property. So we may and do assume $w'=w$. Let $\Delta=\{\alpha\in\Z_{\ge0}^3:|\alpha|\le6\}$,
+\[
+S_i(w)=\{\alpha\in\Delta:\langle w,\alpha-e_i\rangle=0\}\quad(i=1,2,3),
+\]
+and let $\cF(w)$ be the vector space of maps $F$ with $F_i\in\operatorname{span}\{x^\alpha:
+\alpha\in S_i(w)\}$. These are exactly the maps of degree at most six graded for $(w,w)$,
+and $\cF(cw)=\cF(w)$ for $c\ne0$.
+
+\begin{lemma}\label{finite}
+Let $R=\{\alpha-e_i:\alpha\in\Delta,\ 1\le i\le3\}\setminus\{0\}$ and let $U$ be the set of
+primitive vectors of $\Z^3$, taken up to sign, that are proportional to $d\times d'$ for some
+linearly independent $d,d'\in R$. For every $w\ne0$ there is $u\in U$ with $\cF(w)\subseteq\cF(u)$.
+\end{lemma}
+\begin{proof}
+Let $Z(w)=\{d\in R:\langle w,d\rangle=0\}$, so that
+$S_i(w)=\{\alpha\in\Delta:\alpha-e_i\in Z(w)\cup\{0\}\}$. Since $w\ne0$, $Z(w)$ does not span
+$\Q^3$. If $Z(w)$ spans a plane then $w$
+is proportional to some $u\in U$ and $\cF(w)=\cF(u)$. If $Z(w)$ spans a line $\Q d_0$,
+choose $d'\in R$ independent of $d_0$ and let $u$ be the primitive vector on the line of
+$d_0\times d'$; then $Z(w)\subseteq Z(u)$, so $S_i(w)\subseteq S_i(u)$. If $Z(w)=\emptyset$
+then $S_i(w)=\{e_i\}\subseteq S_i(u)$ for every $u$.
+\end{proof}
+
+Hence Theorem~\ref{main} is equivalent to: for every $u\in U$, every Keller map in $\cF(u)$
+is injective. For $\sigma\in S_3$ with permutation matrix $P_\sigma$,
+\begin{equation}\label{sym}
+F\longmapsto P_\sigma\circ F\circ P_\sigma^{-1}
+\end{equation}
+is a bijection $\cF(u)\to\cF(\sigma u)$, where $\sigma u=P_\sigma u$, preserving degree, the Keller property and
+injectivity, so it suffices to treat one $u$ in each $S_3$-orbit of spaces.
+
+\begin{proposition}[computed]\label{count}
+$|\Delta|=84$, the set $R$ spans $118$ lines, and $|U|=2893$. Call $u$ of
+\emph{mixed sign} if it has a positive and a negative entry. Up to \eqref{sym} the spaces
+$\cF(u)$, $u\in U$, form $494$ classes:
+\begin{enumerate}
+\item[(i)] $116$ with all three weights nonzero and of one sign;
+\item[(ii)] $6$ with weights $(0,1,m)$, $1\le m\le 6$;
+\item[(iii)] $1$ with weights $(0,0,1)$;
+\item[(iv)] $371$ of mixed sign: $365$ with three nonzero weights, not all of one sign, and
+$6$ with weights $(0,b,-c)$, $b,c>0$.
+\end{enumerate}
+The spaces in $(\mathrm{iv})$ have between $5$ and $40$ coefficients.
+\end{proposition}
+
+The script \texttt{enumerate.py} of \cite{Rep} lists $864$ spaces, a partial reduction of
+the $2893$ by \eqref{sym} that meets every class: the $123$ not of mixed sign represent the
+$123$ classes of (i) to (iii) once each, and \texttt{class\_fold.py} shows that the $741$ of
+mixed sign form the $371$ classes of (iv), $370$ classes represented twice and one, that of
+$(0,1,-1)$, once.
+
+\section{Weights not of mixed sign}
+
+\begin{lemma}[{cf.\ \cite[Thm.~3.1]{S}}]\label{onesign}
+Let $w\in\Z^n$ have all entries positive, or all negative, and let $F\colon\C^n\to\C^n$ be a
+polynomial map graded for $(w,w)$ with $\det JF(0)\ne0$. Then $F$ is injective.
+\end{lemma}
+\begin{proof}
+Replacing $t$ by $t^{-1}$ we may take all $w_i>0$. If $F(p)=F(q)$ then
+$F(t\cdot_wp)=t\cdot_wF(p)=F(t\cdot_wq)$ for all $t$. As $t\to0$ both $t\cdot_wp$ and
+$t\cdot_wq$ tend to $0$, and $F$ is injective near $0$ by the inverse function theorem. So
+$t\cdot_wp=t\cdot_wq$ for small $t$, and $p=q$.
+\end{proof}
+
+\begin{lemma}[{cf.\ \cite[Thm.~10.2]{S}}]\label{onezero}
+Every Keller map in $\cF((0,1,m))$, $m\ge1$, is injective.
+\end{lemma}
+\begin{proof}
+The monomials of weight $0$ are the powers of $x$, so $F_1=f(x)$ and
+$\det JF=f'(x)\cdot\partial(F_2,F_3)/\partial(y,z)$. A product of polynomials equal to a
+nonzero constant has constant factors, so $f$ is affine and nonconstant, and for each fixed
+$x$ the map $(y,z)\mapsto(F_2,F_3)$ is graded for $((1,m),(1,m))$ with nonzero constant
+Jacobian. It is injective by Lemma~\ref{onesign}, and $F_1$ determines $x$.
+\end{proof}
+
+We use the planar Jacobian Conjecture in low degree:
+\begin{equation}\label{PJ}
+\text{a Keller map of $\C^2$ of degree at most $100$ is injective \cite{Moh}.}
+\end{equation}
+Only degrees up to $11$ are needed below.
+
+\begin{lemma}[{cf.\ \cite[Thm.~10.2]{S}}]\label{twozero}
+Every Keller map in $\cF((0,0,1))$ is injective.
+\end{lemma}
+\begin{proof}
+Here $F_1,F_2\in\C[x,y]$ and $F_3=z\,h(x,y)$, so $\det JF=h\cdot\Jac(F_1,F_2)$. Hence $h$ is
+a nonzero constant and $(F_1,F_2)$ is a Keller map of $\C^2$ of degree at most $6$, injective
+by \eqref{PJ}.
+\end{proof}
+
+\section{Mixed sign: Gr\"obner basis certificates}
+
+Fix $u\in U$ and identify $\cF=\cF(u)$ with $\C^N$ through the coefficients $q$ of its
+members $F_q$. Write $\det JF_q=\sum_\beta c_\beta(q)x^\beta$ with $c_\beta\in\Z[q]$, and
+$\delta=c_0=\det JF_q(0)$. Thus $F_q$ is a Keller map if and only if $c_\beta(q)=0$ for all
+$\beta\ne0$ and $\delta(q)\ne0$.
+
+\begin{proposition}\label{cert}
+For $k=1,2,3$ let $I_k\subset\Q[q,p,p',s,t]$, with $p=(p_1,p_2,p_3)$ and
+$p'=(p'_1,p'_2,p'_3)$, be the ideal generated by
+\[
+c_\beta(q)\ (\beta\ne0),\qquad F_q(p)-F_q(p'),\qquad s\,\delta(q)-1,\qquad t\,(p_k-p'_k)-1 .
+\]
+If $1\in I_k$ for $k=1,2,3$, then every Keller map in $\cF$ is injective.
+\end{proposition}
+\begin{proof}
+A Keller map $F_q$ with $F_q(p)=F_q(p')$ and $p_k\ne p'_k$ gives the zero
+$(q,p,p',1/\delta(q),1/(p_k-p'_k))$ of $I_k$.
+\end{proof}
+
+\begin{proposition}\label{certdec}
+Let $J=(c_\beta:\beta\ne0)\subset\Q[q]$ and let $Q_1,\dots,Q_m\subset\Q[q]$ be ideals with
+$V(J)=\bigcup_jV(Q_j)$. Suppose that for every $j$ either $\delta\in Q_j$, or
+$1\in Q_j+(F_q(p)-F_q(p'),\,s\delta-1,\,t(p_k-p'_k)-1)$ for $k=1,2,3$. Then every Keller
+map in $\cF$ is injective.
+\end{proposition}
+\begin{proof}
+The coefficient vector of a Keller map lies in some $V(Q_j)$ with $\delta\notin Q_j$, and
+the argument of Proposition~\ref{cert} applies with $Q_j$ in place of $J$.
+\end{proof}
+
+\begin{proposition}[computed]\label{sweep}
+For $365$ of the $371$ classes of Proposition~\ref{count}$(\mathrm{iv})$ the hypothesis of
+Proposition~\ref{cert} or of Proposition~\ref{certdec} holds for every space of the class:
+of the $730$ spaces concerned, $653$ satisfy only the first, $73$ only the second, and $4$
+both. The
+six remaining classes are those of the weights
+\[
+(0,1,-1),\quad(0,1,-2),\quad(3,-1,-1),\quad(3,-2,-2),\quad(4,-1,-1),\quad(1,-1,-1).
+\]
+\end{proposition}
+
+The computations were made in \textsc{Singular} \cite{Sing} over $\Q$, with the degree
+reverse lexicographic order. Proposition~\ref{cert} was tried on each of the $741$ spaces
+with a limit of $1750$ seconds; the $88$ that did not finish were run again with $7200$
+seconds, and $4$ of them finished. For Proposition~\ref{certdec} the
+ideals $Q_j$ are the minimal associated primes of $J$ (\texttt{minAssGTZ}) or the output of
+a factorizing Gr\"obner basis algorithm (\texttt{facstd}). No computation that finished
+returned a proper ideal; a computation that did not finish is counted as undecided. Each job
+and its output is in \cite{Rep} and reruns with one command. The decomposed certificates of fifteen spaces were recomputed with the variable order
+reversed $($\texttt{hardfamily/r3\_*}; thirteen finished, all unit, and two did not finish$)$.
+The script \texttt{check.py}, added to the repository after version~1.2, re-proves a sample
+of the certificates in \textsc{SymPy} and recomputes the fold of the $741$ spaces into $371$
+classes.
+
+As a control the decomposition procedure of Proposition~\ref{certdec} was applied to the
+space of degree $7$ and weight
+$(1,-1,-2)$ containing $F_0$ $(26$ coefficients$)$, on which it must not succeed. With all but
+$k$ coefficients fixed at their values for $F_0$: for $k=7,10,16$ the decomposition isolates
+the component of $F_0$ and the three ideals on it are proper; for $k=19,22$ the decomposition
+finishes and keeps a component containing $F_0$, and at $k=22$ the three ideals on it were
+confirmed proper by evaluating their generators at the known collision; for $k=24,26$ the
+decomposition did not finish $(24$ hours at $k=26)$.
+
+\section{The six remaining classes}
+
+Write $W(f,g)=fg'-f'g$. Throughout, $k=\det JF\ne0$.
+
+\subsection{Weight $(0,1,-1)$}
+
+\begin{theorem}\label{z2}
+Every Keller map in $\cF((0,1,-1))$ is injective.
+\end{theorem}
+Compare \cite[Prop.~10.3]{S}, where the weight $(1,-1,0)$ is reduced to the Jacobian
+Conjecture in dimension two.
+\begin{proof}
+Put $u=yz$. The monomials of weight $0$, $1$, $-1$ are $x^iu^m$, $x^iu^my$, $x^iu^mz$, so
+$F=(f,\,yA,\,zB)$ with $f,A,B\in\C[x,u]$, $\deg f\le6$ and $\deg A,\deg B\le5$. A direct
+computation gives
+\begin{equation}\label{z2jac}
+\Jac_{(x,u)}(f,\,uAB)=\det JF=k .
+\end{equation}
+So $\Phi=(f,uAB)$ is a Keller map of $\C^2$ of degree at most $11$, injective by
+\eqref{PJ}. If $A$ and $B$ both vanished at $(x_0,u_0)$, then at a point $(x_0,y,z)$ with
+$yz=u_0$ the three rows of $JF$ would lie in the span of $(1,0,0)$ and $(0,z,y)$,
+contradicting $k\ne0$. Setting $u=0$ in \eqref{z2jac} gives $f_x(x,0)A(x,0)B(x,0)=k$, so
+$A(x,0)=a_0$ and $B(x,0)=b_0$ are nonzero constants.
+
+Let $F(p)=F(p')$ with $p=(x,y,z)$, $p'=(x',y',z')$. Since $\Phi(x,yz)=(F_1,F_2F_3)$,
+injectivity of $\Phi$ gives $x=x'$ and $yz=y'z'=:u_0$. If $u_0=0$ then
+$(F_2,F_3)=(a_0y,b_0z)$ at both points, so $p=p'$. If $u_0\ne0$, one of $A(x,u_0)$,
+$B(x,u_0)$ is nonzero, say $A$; then $F_2$ gives $y=y'$, and $z=u_0/y=z'$.
+\end{proof}
+
+\subsection{Weights $(0,1,-2)$ and $(0,2,-1)$}
+
+\begin{theorem}\label{z3}
+Let $(b,c)$ be $(1,2)$ or $(2,1)$ and $u=y^cz^b$. Every Keller map in $\cF((0,b,-c))$ has
+the form $(\varphi x+h(u),\,a_0y,\,b_0z)$ with $\varphi a_0b_0\ne0$ and $h\in\C[u]$ of
+degree at most $2$. In particular it is injective.
+\end{theorem}
+\begin{proof}
+The monomials of weight $0$, $b$, $-c$ and degree at most $6$ are $x^iu^m$ with $i+3m\le6$,
+and $x^iu^my$, $x^iu^mz$ with $i+3m\le5$. So $F=(f,\,yA,\,zB)$ with
+\[
+f=f_0+f_1u+f_2u^2,\qquad A=A_0+A_1u,\qquad B=B_0+B_1u,
+\]
+where $f_0,f_1,A_0,A_1,B_0,B_1\in\C[x]$, $f_2\in\C$, $\deg f_1\le3$, $\deg A_1,\deg B_1\le2$.
+A direct computation gives
+\begin{equation}\label{z3det}
+\det JF=f_x\bigl(AB+u(cA_uB+bAB_u)\bigr)-u\,f_u\,(cA_xB+bAB_x).
+\end{equation}
+At $u=0$ this reads $f_0'A_0B_0=k$, so $f_0'=\varphi$, $A_0=a_0$, $B_0=b_0$ are nonzero
+constants. Put $P=A_1/a_0$, $S=B_1/b_0$ and
+\[
+V=PS,\qquad W_1=(1+c)P+(1+b)S,\qquad T=cP'+bS',\qquad L=cP'S+bPS' .
+\]
+Dividing \eqref{z3det} by $a_0b_0$, the coefficients of $u,u^2,u^3,u^4$ give, using (I) in
+(II),
+\begin{align*}
+&\text{(I)}\ \ f_1'=-\varphi W_1, &&\text{(II)}\ \ \varphi(4V-W_1^2)=f_1T,\\
+&\text{(III)}\ \ 4f_1'V=f_1L+2f_2T, &&\text{(IV)}\ \ f_2L=0 .
+\end{align*}
+We show $P=S=0$; then (I) gives $f_1'=0$ and $F$ has the stated form.
+
+(a) $f_2\ne0$. Then $L=0$. If $PS\ne0$, then $(P^cS^b)'=P^{c-1}S^{b-1}L=0$, so $P$ and $S$
+are nonzero constants and $T=0$; now (III) gives $f_1'=0$, (I) gives $W_1=0$ and (II) gives
+$V=0$, a contradiction. If $S=0\ne P$, then (III) reads $2cf_2P'=0$, so $P$ is constant,
+$T=0$, and (II) gives $W_1=(1+c)P=0$. The case $P=0\ne S$ is symmetric.
+
+(b) $f_2=0$ and $f_1=0$. Then $W_1=0$ by (I) and $V=0$ by (II), so $P=S=0$.
+
+(c) $f_2=0$, $f_1\ne0$, $PS\ne0$. By (III), $4f_1'/f_1=cP'/P+bS'/S$, so
+$f_1^4=\kappa P^cS^b$ with $\kappa\in\C^\times$, and $\deg f_1\le1$. If $f_1$ is constant
+then so are $P$ and $S$, and (I), (II) give $W_1=0$, $V=0$, a contradiction. If
+$f_1=\gamma(x-\rho)$ then $P=p(x-\rho)^i$ and $S=s(x-\rho)^j$ with $ci+bj=4$ and
+$i,j\le2$, that is $(i,j)\in\{(2,1),(0,2)\}$ for $(c,b)=(1,2)$ and
+$(i,j)\in\{(1,2),(2,0)\}$ for $(c,b)=(2,1)$. In each case $W_1$ is not constant, while (I)
+makes it the constant $-\gamma/\varphi$.
+
+(d) $f_2=0$, $f_1\ne0$, $PS=0$. Say $S=0\ne P$; the other case is symmetric. Then (I) and
+(II) read $f_1'=-\varphi(1+c)P$ and $cf_1P'=-\varphi(1+c)^2P^2$. So $P'\ne0$ and $P'$
+divides $P^2$, whence $P=p(x-\xi)^m$ with $m\in\{1,2\}$ and
+$f_1=-\varphi(1+c)^2p(x-\xi)^{m+1}/(cm)$. Comparing with (I) gives $(m+1)(1+c)=cm$, which is
+impossible.
+\end{proof}
+
+\subsection{Weights $(3,-1,-1)$, $(3,-2,-2)$, $(4,-1,-1)$}
+
+\begin{theorem}\label{aff}
+Let $(a,e)\in\{(3,1),(3,2),(4,1)\}$. Every Keller map $F\in\cF((a,-e,-e))$ has
+$F_1=\alpha x$ with $\alpha\in\C^\times$, and is injective.
+\end{theorem}
+\begin{proof}
+In degree at most $6$ the monomials of weight $a$ are $x$ and $x^{1+e}m(y,z)$ with $m$ a
+monomial of degree $a$, and those of weight $-e$ are $y$, $z$ and $x^em(y,z)$ with $m$ of
+degree $a+1$. In terms of $r=z/y$ and the invariant $u_0=x^ey^a$,
+\[
+F=(xA,\,yB,\,yC),\qquad A=\alpha+u_0\ell,\quad B=B_0+u_0\Bh,\quad C=C_0+u_0\Ch,
+\]
+with $B_0=\beta_1+\beta_2r$, $C_0=\gamma_1+\gamma_2r$ and $\ell,\Bh,\Ch\in\C[r]$,
+$\deg\ell\le a$, $\deg\Bh,\deg\Ch\le a+1$. Then $k=\det JF(0)=\alpha\mu$ with
+$\mu=\beta_1\gamma_2-\beta_2\gamma_1\ne0$. Let $D=BC_r-CB_r$ and
+$E=BC_{u_0}-CB_{u_0}$. A direct computation gives
+\begin{equation}\label{affid}
+k\,B=D\bigl(AB+u_0(eA_{u_0}B+aAB_{u_0})\bigr)-u_0E\,(eA_rB+aAB_r),
+\end{equation}
+which expresses the Jacobian of the induced map $(r,u_0)\mapsto(C/B,\,u_0A^eB^a)$ on
+invariants. Both sides are polynomials in $u_0$ of degree at most $4$ over $\C[r]$, and the
+coefficient of $u_0^4$ gives
+\[
+(1+e+a)\,\ell\,\Bh\,W(\Bh,\Ch)=0 .
+\]
+We show $\ell=0$. Suppose $\ell\ne0$.
+
+\emph{Case 1: $\Bh=0$.} The coefficients of $u_0$ and $u_0^2$ in \eqref{affid}, divided by
+$B_0$, are
+\begin{align}
+&(1+e)\mu\,\ell+\alpha B_0\Ch'-(1+a)\alpha\beta_2\Ch=0,\label{s1}\\
+&B_0\bigl((1+e)\ell\,\Ch'-e\,\ell'\Ch\bigr)-(1+e+a)\beta_2\,\ell\,\Ch=0.\label{s2}
+\end{align}
+If $\beta_2=0$ then $B_0=\beta_1\ne0$. By \eqref{s1}, $\Ch'\ne0$ and
+$\deg\ell=\deg\Ch-1$; by \eqref{s2}, $\Ch^{1+e}=\kappa\ell^e$ with $\kappa\ne0$; so
+$(1+e)\deg\Ch=e(\deg\Ch-1)$, which is impossible. If $\beta_2\ne0$ let $\xi$ be the root
+of $B_0$. At $r=\xi$, \eqref{s2} gives $\ell(\xi)\Ch(\xi)=0$ and \eqref{s1} gives
+$(1+e)\mu\,\ell(\xi)=(1+a)\alpha\beta_2\Ch(\xi)$, so $\ell(\xi)=\Ch(\xi)=0$. Writing
+$\ell=(r-\xi)\ell_1$ and $\Ch=(r-\xi)\Ch_1$ and dividing \eqref{s1} by $r-\xi$ and
+\eqref{s2} by $(r-\xi)^2$, the pair $(\ell_1,\Ch_1)$ satisfies \eqref{s1} and \eqref{s2}
+with $a$ replaced by $a-1$. The step can be repeated as long as $1+a$ has not been reduced
+to $0$, that is $a+1$ times, so $(r-\xi)^{a+1}$ divides $\ell$, contradicting
+$\deg\ell\le a$.
+
+\emph{Case 2: $\Bh\ne0$.} Then $W(\Bh,\Ch)=0$, so $\Ch=\rho\Bh$ with $\rho\in\C$. Replacing
+$F_3$ by $F_3-\rho F_2$, which preserves $\cF$, $\det JF$ and injectivity, we may assume
+$\Ch=0$. The coefficient of $u_0$ in \eqref{affid}, and that of $u_0^3$ divided by $\Bh$, are
+\begin{align}
+&\mu\bigl((1+e)\ell B_0+a\alpha\Bh\bigr)+\alpha B_0(\gamma_2\Bh-C_0\Bh')
+ +a\alpha\beta_2C_0\Bh=0,\label{m1}\\
+&(1+e+a)\gamma_2\,\ell\,\Bh+C_0\bigl(e\,\ell'\Bh-(1+e)\ell\,\Bh'\bigr)=0.\label{m3}
+\end{align}
+If $\gamma_2\ne0$ let $\eta$ be the root of $C_0$ and $m_\ell,m_B$ the orders of vanishing of
+$\ell,\Bh$ at $\eta$. Dividing \eqref{m3} by $C_0\ell\Bh$ and taking residues at $\eta$,
+$e\,m_\ell-(1+e)m_B=-(1+e+a)$. Since $m_B\le a+1<1+e+a$, this forces $m_\ell<m_B$. In
+\eqref{m1} every term other than $(1+e)\mu\,\ell B_0$ vanishes at $\eta$ to order at least
+$m_B$, so $B_0(\eta)=0$. But $B_0$ and $C_0$ have no common root, because $\mu\ne0$. If
+$\gamma_2=0$ then $C_0=\gamma_1$ and $\mu=-\beta_2\gamma_1$. By \eqref{m3},
+$\ell^e=\kappa\Bh^{1+e}$ with $\kappa\ne0$; in \eqref{m1} the two terms in $a\alpha\Bh$
+cancel, leaving $B_0\bigl((1+e)\mu\,\ell-\alpha\gamma_1\Bh'\bigr)=0$, so
+$(1+e)\mu\,\ell=\alpha\gamma_1\Bh'$. So $\Bh'\ne0$ and
+$e(\deg\Bh-1)=(1+e)\deg\Bh$, which is impossible.
+
+Hence $\ell=0$ and $F_1=\alpha x$. Then
+$\det JF=\alpha\,\partial(F_2,F_3)/\partial(y,z)$, so for each fixed $x$ the map
+$(y,z)\mapsto(F_2,F_3)$ is a Keller map of $\C^2$ of degree at most $5$, injective by
+\eqref{PJ}; and $F_1$ determines $x$.
+\end{proof}
+
+\subsection{Weight $(1,-1,-1)$}
+
+\begin{theorem}\label{w111}
+Every Keller map in $\cF((1,-1,-1))$ is injective.
+\end{theorem}
+\begin{proof}
+With $r=z/y$ and $u_0=xy$ the members of the space are the maps $F=(xA,\,yB,\,yC)$,
+\[
+A=\alpha+u_0A_1+u_0^2A_2,\qquad B=B_0+u_0B_1+u_0^2B_2,\qquad C=C_0+u_0C_1+u_0^2C_2,
+\]
+with $A_j,B_j,C_j\in\C[r]$, $\deg A_j\le j$ and $\deg B_j,\deg C_j\le j+1$ $(24$
+coefficients; the degree of $F$ is at most $5)$. As polynomials in the invariants
+$(u,v)=(xy,xz)$, $A$ has degree at most $2$ and $L_1=xF_2$, $L_2=xF_3$ have degree at most
+$3$. Write $B_0=\beta_1+\beta_2r$, $C_0=\gamma_1+\gamma_2r$,
+$\mu=\beta_1\gamma_2-\beta_2\gamma_1$, so that $k=\alpha\mu$.
+
+\emph{Step 1: it suffices to show that $A$ is constant.} If $A=\alpha$ then
+$\det JF=\alpha\,\partial(F_2,F_3)/\partial(y,z)=\alpha\,\Jac_{(u,v)}(L_1,L_2)(xy,xz)$, so
+$(L_1,L_2)$ is a Keller map of $\C^2$ of degree at most $3$, injective by \eqref{PJ}. If
+$F(p)=F(p')$ then $x=x'$. For $x\ne0$, $(L_1,L_2)$ takes the same value at $(xy,xz)$ and
+$(xy',xz')$, so $(y,z)=(y',z')$. For $x=0$, $(F_2,F_3)=(\beta_1y+\beta_2z,\gamma_1y+
+\gamma_2z)$ and $\mu\ne0$.
+
+\emph{Step 2: normalization.} Linear changes of $(y,z)$ in the source and of $(F_2,F_3)$ in
+the target preserve $\cF$, the Keller property, injectivity, and the constancy of $A$. So we
+may assume $B_0=1$ and $C_0=r$; then $k=\alpha$.
+
+\emph{Step 3: the equations.} As in \eqref{affid} with $a=e=1$, with $D=BC_r-CB_r$ and
+$E=BC_{u_0}-CB_{u_0}$,
+\begin{equation}\label{lad}
+k\,B=D\,\partial_{u_0}(u_0AB)-u_0E\,\partial_r(AB).
+\end{equation}
+So $F$ is a Keller map if and only if $N:=D\,\partial_{u_0}(u_0AB)-u_0E\,\partial_r(AB)
+-\alpha B$ vanishes. $N$ is a polynomial in $u_0$ of degree at most $8$ with zero constant
+term; let $N_1,\dots,N_8\in\C[r]$ be its coefficients. Put
+$P=2B_1+C_1'-rB_1'$, of degree at most $1$. Then
+\[
+N_1=2A_1+\alpha P,\qquad N_8=5A_2B_2W(B_2,C_2),\qquad
+N_7\big|_{A_2=0}=4A_1B_2W(B_2,C_2),
+\]
+and $N_2=3A_2+{}$terms free of $A_2$. So $A_1=-\alpha P/2$, and $A$ is constant if and only
+if $P=0$ and $A_2=0$.
+
+\emph{Step 4: cases.} By $N_8=N_7=0$, every Keller map is in one of the cases
+\begin{enumerate}
+\item[(i)] $A_2=0$, $P=0$, that is, $A$ constant;
+\item[(ii)] $A_2=0$, $P\ne0$, $B_2=0$;
+\item[(iii)] $A_2=0$, $P\ne0$, $B_2\ne0$, $W(B_2,C_2)=0$;
+\item[(iv)] $A_2\ne0$, $B_2=0$;
+\item[(v)] $A_2\ne0$, $B_2\ne0$, $W(B_2,C_2)=0$.
+\end{enumerate}
+In (iii) and (v), $C_2=\rho B_2$. Conjugating $F$ by a shear of the $(y,z)$-plane keeps
+the normalization and replaces $(A_j,B_j,C_j)$ by
+$(A_j,\,B_j,\,C_j-\rho B_j)(r+\rho)$, so it makes $C_2=0$. Conjugating then by
+$y\leftrightarrow z$ replaces $A_j(r)$ by $r^{j}A_j(1/r)$ and exchanges $B_j(r)$ with
+$r^{j+1}C_j(1/r)$, which gives $B_2=0$. Neither operation changes whether $A_1$ or $A_2$
+vanishes, and $P=-2A_1/\alpha$. Thus (iii) reduces to (ii) and (v) to (iv).
+
+\emph{Case} (ii). Write $h=B_1$ and $K=C_2$. With $A_2=B_2=0$ and $A_1=-\alpha P/2$, the
+coefficients $N_6,N_7,N_8$ vanish identically, and
+$N_5=\tfrac{\alpha}{2}\,h\bigl(K(Ph)'-3P\,W(h,K)\bigr)$. The ideal generated by the
+coefficients in $r$ of $N_2,\dots,N_8$, in the polynomial ring over $\Q$ in $\alpha$ and the
+coefficients of $B_1,C_1,C_2$, with $\alpha$ inverted, becomes the unit ideal when either
+coefficient of $P$ is inverted (Gr\"obner basis computation,
+\texttt{q10\_leafchecks.py}). So $P=0$, a contradiction.
+
+\emph{Case} (iv). With $B_2=0$, $N_7$ and $N_8$ vanish identically and
+\[
+N_6=h\bigl(4A_2W(h,K)-K(A_2h)'\bigr).
+\]
+So $h=0$, or $K=0$, or $4K'/K=A_2'/A_2+5h'/h$. The last equation gives
+$K^4=\kappa A_2h^5$ with $\kappa\ne0$; since $\deg K\le3$ and $\deg A_2,\deg h\le2$,
+comparing degrees and root multiplicities shows that either $A_2,h,K$ are constants, or
+$A_2=a_2(r-\xi)^2$, $h=h_2(r-\xi)^2$, $K=k_3(r-\xi)^3$. In each of the four sub-cases
+$(h=0$; $K=0$; constants; common root $\xi)$ the ideal generated by the coefficients of
+$N_2,\dots,N_8$, with $\alpha$ inverted, becomes the unit ideal when a coefficient of $A_2$
+is inverted: any coefficient in the first two sub-cases, the constant $A_2$ in the third,
+and $a_2$ in the fourth, where $\xi$ is kept as a variable (\texttt{q11\_beta.py},
+\texttt{q11b\_xi\_certs.py}). So $A_2=0$, a contradiction.
+
+Hence $A$ is constant, and $F$ is injective by Step~1.
+\end{proof}
+
+{\sloppy The identities \eqref{z2jac}, \eqref{z3det}, \eqref{affid} and \eqref{lad}, the
+coefficient formulas derived from them, and the two conjugations of Step~4 are verified
+symbolically by scripts in \cite{Rep}: \texttt{q1\_identity\_check.py},
+\texttt{q4\_affine\_ladder\_check.py}, \texttt{q8\_cal\_chart.py}, \texttt{q8\_layers.py},
+\texttt{q12\_gauge.py} and \texttt{q15\_quotient\_identities.py}, the last added after
+version~1.2.\par}
+
+The file \texttt{PROOFS.md} there contains, in addition,
+eliminations by hand for case (ii) and for three of the four sub-cases of case (iv), and the
+analogue of Theorem~\ref{z3} for all weights $(0,b,-c)$ with $b+c\ge3$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemma~\ref{perm} and Lemma~\ref{finite} it suffices to treat one space in each of the
+$494$ classes of Proposition~\ref{count}. Classes (i), (ii), (iii) are covered by
+Lemmas~\ref{onesign}, \ref{onezero}, \ref{twozero}. Of the classes (iv), $365$ are covered by
+Proposition~\ref{sweep} and the other six by Theorems~\ref{z2}, \ref{z3}, \ref{aff},
+\ref{w111}.
+\end{proof}
+
+\section{Remarks}
+
+\begin{remark}[Scope]
+The theorem concerns maps homogeneous for a grading of the coordinates, that is equivariant
+for diagonal linear actions of $\Gm$ on source and target. A linear action of $\Gm$ is
+diagonal after a linear change of coordinates, which preserves degree, so the theorem covers
+maps equivariant for any linear actions of $\Gm$. It says nothing about Keller maps of degree
+five or six that are not graded. We work over $\C$; the Gr\"obner certificates are
+computed over $\Q$.
+\end{remark}
+
+\begin{remark}[What is computed]
+Propositions~\ref{count} and~\ref{sweep} and cases (ii), (iv) of Theorem~\ref{w111} rest on
+computer algebra. For $84$ of the $741$ spaces the computation of Proposition~\ref{cert}
+never finished: $73$ are covered by Proposition~\ref{certdec} and the other $11$ are the
+spaces of the six classes of Section~5. Theorems~\ref{z2}, \ref{z3} and \ref{aff} are proved
+by hand.
+\end{remark}
+
+\begin{remark}[Status]
+No part of this note has been checked by a mathematician. Corrections are welcome and will
+be recorded in \cite{Rep}.
+\end{remark}
+
+\begin{thebibliography}{99}
+\bibitem{Alp} L. Alp\"oge, announcement of a counterexample to the Jacobian Conjecture,
+post on X, July 19, 2026,
+\url{https://x.com/__alpoge__/status/2079028340955197566}.
+\bibitem{BCW} H. Bass, E. H. Connell, D. Wright, The Jacobian conjecture: reduction of
+degree and formal expansion of the inverse, Bull. Amer. Math. Soc. (N.S.) 7 (1982), 287--330.
+\bibitem{Sing} W. Decker, G.-M. Greuel, G. Pfister, H. Sch\"onemann, \textsc{Singular} 4,
+a computer algebra system for polynomial computations, \url{https://www.singular.uni-kl.de}.
+\bibitem{Rep} A. Harrison, \emph{jacobian-anatomy}, version 1.2, July 23, 2026,
+\url{https://github.com/DrAlexHarrison/jacobian-anatomy}, directory
+\texttt{classification/} $($theorem and scope in \texttt{CLASSIFICATION.md}, hand arguments
+in \texttt{PROOFS.md}$)$; version 1.2 archived at
+\url{https://doi.org/10.5281/zenodo.21518654}.
+\bibitem{KS} K. Kistner, T. Shaska, Orbits and fields of definition for graded Keller maps,
+arXiv:2608.02863v1, 2026.
+\bibitem{Moh} T. T. Moh, On the Jacobian conjecture and the configurations of roots,
+J. Reine Angew. Math. 340 (1983), 140--212.
+\bibitem{S} T. Shaska, Graded Keller maps and the Jacobian Conjecture, arXiv:2607.20210v2,
+2026.
+\bibitem{WY} J. Wang, D. Yan, Quartic Keller maps and tameness in three variables,
+arXiv:2610.36495v1, 2026.
+\bibitem{Rud} W. Rudin, Injective polynomial maps are automorphisms, Amer. Math. Monthly
+102 (1995), 540--543.
+\end{thebibliography}
+\end{document}

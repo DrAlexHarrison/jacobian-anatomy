@@ -26,18 +26,18 @@ Shaska, "Graded Keller maps and the Jacobian Conjecture" (arXiv
 weights of one sign an equivariant Keller map is an automorphism in every
 dimension, and in dimension two every signature gives an automorphism,
 both at unbounded degree; the paper proposes classifying equivariant maps
-by signature in general. The present classification is the complementary
-exhaustive case: dimension three, all signatures, total degree ≤ 6,
-decided family by family. The mixed-sign region those theorems leave open
-is exactly where the 371 classes below live.
+by signature in general. The present classification is the bounded case
+in dimension three: all signatures, total degree ≤ 6. Kistner and Shaska
+(arXiv 2608.02863) pose the minimal degree problem for graded
+counterexamples; in ordinary total degree the answer is then 7.
 
 ## Evidence
 
-The enumeration yields 864 families. 123 fall to structural lemmas
-(PROPER 113, PLANAR-SPLIT 6, AXIS 1, WANG 2, LINEAR 1), each class
-injective. The remaining 741 systems form 371 isomorphism classes under
-simultaneous source/target coordinate permutation (370 twin pairs and
-one self-paired system; the fold, from the job files' own supports:
+The enumeration yields 864 families. 123 are not of mixed sign and are
+injective by the lemmas of Section 3 of graded-keller-degree-six.pdf
+(counts in LEDGER.md). The remaining 741 systems form 371 isomorphism
+classes under simultaneous source/target coordinate permutation (370
+twin pairs and one self-paired system; the fold, from the job files' own supports:
 scripts/class_fold.py; permutation witnesses and transfer checks for the
 Gröbner-hard systems: scripts/iso_audit.py, scripts/iso_transfer.py).
 
@@ -81,27 +81,26 @@ claimed.
 
 ## Dependencies
 
-- Moh (1983): planar Keller maps of degree ≤ 100 are injective. Endgame
-  of every hand theorem.
+- Moh (1983): planar Keller maps of degree ≤ 100 are injective. Used in
+  PROOFS.md §1–§3 and for the AXIS system.
 - Ax–Grothendieck and Białynicki-Birula–Rosenlicht: an injective
   polynomial self-map of Cⁿ is an automorphism with polynomial inverse.
   Used in PROOFS.md §3.
 - A Gröbner unit certificate (1 ∈ ideal) is a Nullstellensatz proof of
-  emptiness. The computations were carried out in Singular 4.x;
-  cross-checks on sampled systems in msolve; reruns under reversed
-  variable orders; the two routes (monolithic and decomposed) agree on
-  every system both decided, and the 30+ twin pairs decided
-  independently on both sides agree in every case.
+  emptiness. The computations were carried out in Singular 4.x. The
+  decomposed certificates of fifteen systems were rerun with the
+  variable order reversed (hardfamily/r3_*): thirteen finished, all
+  unit, and two did not finish. The two routes (monolithic and
+  decomposed) agree on the four systems both decided.
 
 ## Limitations
 
 - The control ladder is as stated above: collision non-unitness is
   Gröbner-certified through 16 free coefficients, shown by explicit zero
   at 22, and undecided at 24 and 26.
-- 84 systems never received a monolithic sweep verdict at any budget;
-  their classes are covered by the decomposed certificates, the twin
-  certificates with the transfer lemma, or the hand theorems. Timeouts
-  were never counted as verdicts in either direction
+- 84 systems never received a monolithic sweep verdict at any budget:
+  73 hold decomposed certificates and 11 belong to the six classes of
+  PROOFS.md. Timeouts were never counted as verdicts in either direction
   (scripts/verdicts.json records the sweep; LEDGER.md the per-class
   totals).
 - The enumeration's permutation dedupe retained twin pairs it was meant
@@ -110,8 +109,8 @@ claimed.
 - In PROOFS.md §3, the sub-case with the three quadratic-level blocks
   nonzero and coincident roots is decided by Gröbner certificates; the
   written chain stops at a relation system.
-- Two early runs failed from machine memory pressure and were re-run
-  and completed; the affected log lines in hardfamily/ are annotated
+- Two early runs failed from machine memory pressure and were re-run;
+  the affected log lines in hardfamily/ are annotated
   RESOURCE-UNDECIDED.
 - Three long-budget certificates for PROOFS.md §3 branches already
   closed by other routes were left running: one finished (unit), two
@@ -120,6 +119,7 @@ claimed.
 ## Contents
 
 - CLASSIFICATION.md: this file.
+- graded-keller-degree-six.pdf, .tex: the classification as a paper.
 - PROOFS.md: the hand theorems.
 - LEDGER.md: per-class totals, recomputed from the raw outputs.
 - REPRODUCE.md: how to re-run any certificate or the whole sweep.
